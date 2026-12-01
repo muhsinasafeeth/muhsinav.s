@@ -3,432 +3,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhsina V S | Data Scientist</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Muhsina V S — Research Assistant & Biostatistician</title>
+<meta name="description" content="Muhsina V S — Research Assistant at Sorbonne University Abu Dhabi. Biostatistics, probabilistic forecasting and health data science.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* VOICE: calm, scholarly, editorial — a research portfolio, not a product page
+     IDEA: a forecast — one line of history fanning out into an uncertainty band
+     PICTURE: the hero motif is that fan chart, drawn faintly behind the name
+     COLOUR/TYPE: deep ink ground, warm sand accent, muted rose second; serif + sans + mono
+     LAYOUT: single column, thin rules between sections, featured research as long-form */
   :root {
-    /* Enhanced Color Palette & Shadows */
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --bg-accent: #f1f5f9;
-    --primary: #0d9488;
-    --primary-soft: #ccfbf1;
-    --primary-hover: #0f766e;
-    --border: #e2e8f0;
-    --text-dark: #0f172a;
-    --text-muted: #334155;
-    --text-light: #64748b;
-    --shadow-sm: 0 2px 5px rgba(0,0,0,0.04);
-    --shadow-md: 0 12px 30px -5px rgba(13, 148, 136, 0.15), 0 8px 15px -6px rgba(0,0,0,0.05);
-    --shadow-glow: 0 20px 35px -10px rgba(13, 148, 136, 0.25);
+    --bg: #12181f;
+    --bg-raised: #18212a;
+    --bg-card: #1d2833;
+    --ink: #eeebe4;
+    --ink-dim: #aeb6bc;
+    --ink-faint: #76828b;
+    --accent: #d4a65e;
+    --accent-dim: #8f7040;
+    --rose: #c98b98;
+    --line: rgba(238,235,228,0.11);
+    --line-strong: rgba(238,235,228,0.24);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
   }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
+  p { color: var(--ink-dim); margin: 0 0 16px; max-width: 700px; }
+  .mono-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  
-  body { 
-    font-family: 'Outfit', sans-serif; 
-    background: var(--bg-main); 
-    color: var(--text-dark); 
-    line-height: 1.7; 
-    font-size: 1.125rem; /* Increased Base Font Size (18px) */
-    overflow-x: hidden;
-  }
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .bar.scrolled { border-bottom-color: var(--line); }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .mark { font-family: var(--serif); font-size: 20px; color: var(--ink); text-decoration: none; }
+  .mark i { color: var(--accent); }
+  .bar nav { display: flex; gap: 26px; overflow-x: auto; }
+  .bar nav a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
+  .bar nav a:hover, .bar nav a.on { color: var(--accent); border-bottom-color: var(--accent); }
 
-  /* Keyframe Animations */
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* Hero */
+  .hero { position: relative; padding: 88px 0 76px; overflow: hidden; }
+  .motif { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero .eyebrow { color: var(--accent); margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 64px); line-height: 1.03; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .role { font-family: var(--mono); font-size: 14.5px; color: var(--rose); margin-top: 18px; }
+  .headline { font-size: 20px; color: var(--ink-dim); max-width: 640px; margin-top: 26px; line-height: 1.6; }
+  .cta-row { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-decoration: none; padding: 12px 22px; border-radius: 2px; border: 1px solid var(--line-strong); color: var(--ink); background: none; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #1b150b; border-color: var(--accent); }
+  .btn.primary:hover { background: transparent; color: var(--accent); }
 
-  @keyframes pulseGlow {
-    0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
-    70% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
-  }
+  /* Sections */
+  .section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .section-label { color: var(--ink-faint); margin-bottom: 14px; }
+  .section h2 { font-size: 32px; margin-bottom: 28px; max-width: 760px; line-height: 1.2; }
+  .lede { font-size: 19px; color: var(--ink); max-width: 720px; }
 
-  /* Glassmorphism Navigation */
-  nav { 
-    position: fixed; 
-    top: 0; 
-    width: 100%; 
-    padding: 1.25rem 3.5rem; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    background: rgba(248, 250, 252, 0.85); 
-    backdrop-filter: blur(16px); 
-    -webkit-backdrop-filter: blur(16px);
-    z-index: 1000; 
-    border-bottom: 1px solid rgba(226, 232, 240, 0.8); 
-    transition: all 0.3s ease;
-  }
-  .logo { font-size: 1.55rem; font-weight: 800; color: var(--text-dark); text-decoration: none; letter-spacing: -0.02em; }
-  .logo span { color: var(--primary); }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
-  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 1.05rem; font-weight: 600; transition: all 0.25s ease; }
-  .nav-links a:hover { color: var(--primary); transform: translateY(-1px); }
-  .nav-cta { background: var(--primary); color: #fff !important; padding: 0.65rem 1.5rem; border-radius: 30px; font-weight: 700; transition: all 0.3s ease; }
-  .nav-cta:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(13, 148, 136, 0.35); }
+  .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+  .stat-list { display: flex; flex-direction: column; gap: 20px; }
+  .stat { border-left: 2px solid var(--accent-dim); padding-left: 16px; }
+  .stat .num { font-family: var(--serif); font-size: 26px; color: var(--accent); display: block; line-height: 1.2; }
+  .stat .lab { font-size: 13px; color: var(--ink-faint); }
 
-  /* Layout Sections */
-  section { padding: 8rem 2rem 5rem; max-width: 1100px; margin: 0 auto; }
-  .section-title { font-size: 2.6rem; font-weight: 800; margin-bottom: 2.5rem; color: var(--text-dark); position: relative; letter-spacing: -0.02em; }
-  .section-title::after { content: ''; display: block; width: 55px; height: 5px; background: var(--primary); border-radius: 3px; margin-top: 0.5rem; }
+  /* Featured research */
+  .proj-tag { color: var(--rose); margin-bottom: 16px; }
+  .proj-tag.accent { color: var(--accent); }
+  .proj h2 { font-size: 30px; margin-bottom: 10px; }
+  .meta { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); margin-bottom: 28px; }
+  .meta b { color: var(--ink-dim); font-weight: 500; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+  .case { background: var(--bg-card); border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px; }
+  .case .mono-label { color: var(--accent); font-size: 11px; display: block; margin-bottom: 8px; }
+  .case h3 { font-size: 20px; margin-bottom: 8px; }
+  .case p { font-size: 14.5px; margin: 0; }
+  .findings { background: var(--bg-raised); border-left: 2px solid var(--rose); padding: 22px 26px; margin: 30px 0; border-radius: 0 4px 4px 0; }
+  .findings .mono-label { color: var(--rose); font-size: 11px; display: block; margin-bottom: 10px; }
+  .findings p { margin: 0; color: var(--ink); max-width: none; }
+  .findings p + p { margin-top: 10px; }
+  .more { margin-top: 6px; }
+  .more summary { font-family: var(--mono); font-size: 13px; color: var(--accent); cursor: pointer; list-style: none; padding: 6px 0; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: '+ '; }
+  .more[open] summary::before { content: '− '; }
+  .more ul { margin: 10px 0 0; padding-left: 18px; }
+  .more li { font-size: 15px; color: var(--ink-dim); margin-bottom: 7px; max-width: 720px; }
+  .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
 
-  /* Hero Section */
-  #home { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; animation: fadeInUp 0.8s ease-out; }
-  .badge { 
-    background: linear-gradient(135deg, var(--primary-soft), #a7f3d0); 
-    color: var(--primary-hover); 
-    font-size: 1rem; 
-    font-weight: 700; 
-    padding: 0.5rem 1.25rem; 
-    border-radius: 20px; 
-    width: fit-content; 
-    margin-bottom: 1.8rem; 
-    letter-spacing: 0.03em;
-    border: 1px solid rgba(13, 148, 136, 0.2);
-  }
-  .hero-name { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.6rem; }
-  .hero-title { font-size: 4rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
-  .hero-title span { color: var(--primary); background: linear-gradient(135deg, #0d9488, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-desc { font-size: 1.3rem; color: var(--text-muted); max-width: 780px; margin-bottom: 2.8rem; font-weight: 400; line-height: 1.8; }
-  .btn-group { display: flex; gap: 1.2rem; }
-  .btn { padding: 1rem 2.2rem; border-radius: 30px; font-weight: 700; font-size: 1.05rem; text-decoration: none; transition: all 0.3s ease; }
-  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3); animation: pulseGlow 2.5s infinite; }
-  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13, 148, 136, 0.45); }
-  .btn-secondary { background: var(--bg-card); color: var(--text-dark); border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); }
-  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  /* Projects list */
+  .plist { border-top: 1px solid var(--line); }
+  .prow { display: grid; grid-template-columns: 150px 1fr auto; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .prow .mono-label { font-size: 11px; color: var(--rose); }
+  .prow h3 { font-size: 19px; margin-bottom: 4px; }
+  .prow p { font-size: 14.5px; margin: 0; }
+  .prow a { font-family: var(--mono); font-size: 12.5px; text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--accent-dim); }
+  .prow a:hover { border-color: var(--accent); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filter { font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 2px; background: none; color: var(--ink-dim); cursor: pointer; }
+  .filter:hover { color: var(--accent); border-color: var(--accent); }
+  .filter.on { background: var(--accent); color: #1b150b; border-color: var(--accent); }
+  .prow.hide { display: none; }
 
-  /* About Intro Text */
-  .about-intro {
-    font-size: 1.18rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-    max-width: 900px;
-  }
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .skill-card h3 { font-size: 13.5px; color: var(--accent); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; font-weight: 500; }
+  .skill-card ul { list-style: none; margin: 0; padding: 0; }
+  .skill-card li { font-size: 14.5px; color: var(--ink-dim); padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .skill-card li:last-child { border-bottom: none; }
 
-  /* Skills Grid */
-  .about-subtitle { font-size: 1.6rem; font-weight: 700; color: var(--primary); margin: 3rem 0 1.5rem; }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-  .skill-card { 
-    background: var(--bg-card); 
-    border: 1px solid var(--border); 
-    padding: 1.8rem; 
-    border-radius: 18px; 
-    transition: all 0.3s ease; 
-    box-shadow: var(--shadow-sm); 
-  }
-  .skill-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: var(--shadow-glow); }
-  .skill-card h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark); }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .tag { 
-    background: var(--bg-accent); 
-    color: var(--text-muted); 
-    font-size: 0.9rem; 
-    font-weight: 600; 
-    padding: 0.4rem 0.85rem; 
-    border-radius: 10px; 
-    transition: all 0.25s ease; 
-  }
-  .skill-card:hover .tag { background: var(--primary-soft); color: var(--primary-hover); transform: scale(1.03); }
+  /* Experience */
+  .tl-item { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .tl-item:first-child { border-top: none; }
+  .tl-date { font-family: var(--mono); font-size: 12.5px; color: var(--accent); padding-top: 4px; }
+  .tl-role { font-family: var(--serif); font-size: 21px; margin-bottom: 4px; }
+  .tl-org { font-size: 14px; color: var(--ink-faint); margin-bottom: 10px; }
+  .tl-item ul { margin: 0; padding-left: 18px; }
+  .tl-item li { font-size: 15px; color: var(--ink-dim); margin-bottom: 6px; }
 
-  /* Education Cards */
-  .edu-card { 
-    background: var(--bg-card); 
-    border: 1px solid var(--border); 
-    padding: 1.8rem 2rem; 
-    border-radius: 18px; 
-    margin-bottom: 1.5rem; 
-    transition: all 0.3s ease; 
-    box-shadow: var(--shadow-sm); 
-  }
-  .edu-card:hover { border-color: var(--primary); transform: translateX(6px); box-shadow: var(--shadow-md); }
-  .edu-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.4rem; font-size: 1.25rem; }
-  .edu-school { color: var(--primary); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
-  .edu-desc { font-size: 1.05rem; color: var(--text-muted); }
+  /* Education */
+  .edu-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .edu-item { margin-bottom: 26px; }
+  .edu-item h3 { font-size: 19px; margin-bottom: 4px; }
+  .edu-item .org { font-size: 13px; color: var(--ink-faint); font-family: var(--mono); }
+  .edu-item p { margin-top: 8px; font-size: 14.5px; }
+  .certs { list-style: none; margin: 0; padding: 0; }
+  .certs li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink-dim); }
+  .certs li span { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
 
-  /* Projects Grid */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.2rem; }
-  .project-card { 
-    background: var(--bg-card); 
-    border: 1px solid var(--border); 
-    border-radius: 20px; 
-    overflow: hidden; 
-    display: flex; 
-    flex-direction: column; 
-    transition: all 0.35s ease; 
-    box-shadow: var(--shadow-sm); 
-  }
-  .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-glow); border-color: var(--primary); }
-  .img-wrapper { overflow: hidden; position: relative; height: 210px; }
-  .project-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-  .project-card:hover .project-img { transform: scale(1.06); }
-  .project-body { padding: 1.8rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .project-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.35; color: var(--text-dark); }
-  .project-desc { font-size: 1.02rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.6; }
-  .project-link { 
-    font-size: 1rem; 
-    font-weight: 700; 
-    color: var(--primary); 
-    text-decoration: none; 
-    display: inline-flex; 
-    align-items: center; 
-    gap: 0.5rem; 
-    transition: all 0.25s ease; 
-  }
-  .project-link:hover { gap: 0.75rem; color: var(--primary-hover); text-decoration: underline; }
+  /* Footer */
+  .footer { padding: 84px 0 56px; border-top: 1px solid var(--line); text-align: center; }
+  .footer h2 { font-size: 36px; margin-bottom: 18px; }
+  .footer p { margin: 0 auto; }
+  .contact-row { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; margin-top: 30px; }
+  .contact-item { font-family: var(--mono); font-size: 14.5px; }
+  .contact-item .mono-label { color: var(--ink-faint); display: block; font-size: 11px; margin-bottom: 6px; }
+  .contact-item a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .contact-item a:hover { color: var(--accent); border-color: var(--accent); }
+  .copy { margin-left: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); background: none; border: 1px solid var(--line-strong); border-radius: 2px; padding: 2px 7px; cursor: pointer; }
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .foot-note { margin-top: 48px; font-size: 12.5px; color: var(--ink-faint); }
 
-  /* Contact Section */
-  .contact-box { 
-    background: var(--bg-card); 
-    border: 1px solid var(--border); 
-    padding: 4rem 2.5rem; 
-    border-radius: 24px; 
-    text-align: center; 
-    box-shadow: var(--shadow-sm); 
-    transition: all 0.3s ease;
-  }
-  .contact-box:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
-  .contact-links { display: flex; justify-content: center; gap: 2.5rem; margin-top: 2.2rem; flex-wrap: wrap; }
-  .contact-links a { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 1.15rem; transition: all 0.25s ease; }
-  .contact-links a:hover { color: var(--primary-hover); transform: translateY(-2px); text-decoration: underline; }
+  .fade { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .fade.in { opacity: 1; transform: none; }
 
-  @media (max-width: 768px) {
-    nav { padding: 1.2rem 1.8rem; }
-    .nav-links { display: none; }
-    .hero-title { font-size: 2.8rem; }
-    .hero-desc { font-size: 1.15rem; }
-    section { padding: 6rem 1.5rem 3rem; }
-    .edu-header { flex-direction: column; gap: 0.2rem; }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 22px; }
+    .about-grid, .edu-grid, .two { grid-template-columns: 1fr; gap: 32px; }
+    .skill-grid { grid-template-columns: 1fr 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 6px; }
+    .prow { grid-template-columns: 1fr; gap: 6px; }
+    .bar nav { gap: 18px; }
+    .mark { display: none; }
   }
+  @media (max-width: 480px) { .skill-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<!-- Navigation -->
-<nav>
-  <a href="#home" class="logo">Muhsina<span>.VS</span></a>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About Me</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HOME SECTION -->
-<section id="home">
-  <div class="badge">Data Scientist</div>
-  <div class="hero-name">Hello, I'm Muhsina </div>
-  <p class="hero-desc">
-   I find stories in data, patterns in problems, and possibilities in both. I’m always learning, experimenting, and turning ideas into something useful.Experienced in building healthcare diagnostic models, customer churn systems, and AI-driven conversational assistants.
-  </p>
-  <div class="btn-group">
-    <a href="#projects" class="btn btn-primary">View My Projects</a>
-    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+<div class="bar" id="bar">
+  <div class="wrap">
+    <a href="#top" class="mark">Muhsina <i>V S</i></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-</section>
+</div>
 
-<!-- ABOUT ME SECTION -->
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-
-  <!-- Intro Bio -->
-  <p class="about-intro">
-    I’m someone who genuinely enjoys learning, exploring new ideas, and understanding how things work. My journey through statistics, data, and research has taught me to look beyond numbers and ask the right questions.
-    I enjoy turning complex problems into simple, practical solutions and constantly experimenting with new tools and ideas. Whether I’m analysing data, building a project, or learning something completely new, I’m always curious about what I can discover along the way.
-  </p>
-
-  <!-- Skills Grid -->
-  <h3 class="about-subtitle">Skills &amp; Technical Capabilities</h3>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <h4>Mathematics &amp; Statistics</h4>
-      <div class="skill-tags">
-        <span class="tag">Probability</span>
-        <span class="tag">Hypothesis Testing</span>
-        <span class="tag">Statistical Inference</span>
-        <span class="tag">Biostatistics</span>
-        <span class="tag">Regression Analysis</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <h4>Machine Learning</h4>
-      <div class="skill-tags">
-        <span class="tag">Supervised Learning</span>
-        <span class="tag">Classification</span>
-        <span class="tag">Clustering</span>
-        <span class="tag">Unsupervised Learning</span>
-        <span class="tag">Time series Analysis</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <h4>Deep Learning &amp; AI</h4>
-      <div class="skill-tags">
-        <span class="tag">CNNs</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">LLMs &amp; RAG</span>
-        <span class="tag">NLP</span>
-        <span class="tag">Neural Networks</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <h4>Programming &amp; Languages</h4>
-      <div class="skill-tags">
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-        <span class="tag">R</span>
-        <span class="tag">Git &amp; GitHub</span>
-        <span class="tag">MySQL</span>
-      </div>
+<header class="hero" id="top">
+  <svg class="motif" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fan" x1="0" x2="1">
+        <stop offset="0" stop-color="#d4a65e" stop-opacity="0.22"/>
+        <stop offset="1" stop-color="#d4a65e" stop-opacity="0.03"/>
+      </linearGradient>
+    </defs>
+    <path d="M760 300 C 860 250, 980 170, 1200 90 L 1200 560 C 980 470, 860 390, 760 300 Z" fill="url(#fan)"/>
+    <path d="M760 300 C 860 270, 980 230, 1200 200 L 1200 430 C 980 380, 860 340, 760 300 Z" fill="#d4a65e" fill-opacity="0.08"/>
+    <polyline fill="none" stroke="#c98b98" stroke-opacity="0.3" stroke-width="2"
+      points="0,420 40,400 80,430 120,380 160,395 200,350 240,372 280,330 320,350 360,300 400,335 440,290 480,318 520,270 560,305 600,280 640,318 680,288 720,310 760,300"/>
+    <path d="M760 300 C 860 300, 980 310, 1200 318" fill="none" stroke="#d4a65e" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 6"/>
+    <line x1="760" y1="40" x2="760" y2="580" stroke="#eeebe4" stroke-opacity="0.12" stroke-dasharray="2 6"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow mono-label">Research Assistant — Abu Dhabi, UAE</div>
+    <h1>Muhsina <em>V S</em></h1>
+    <div class="role">MSc Biostatistics · Probabilistic Forecasting · Epidemiology · Python</div>
+    <p class="headline">I turn health, population and environmental data into research people can act on — from national surveillance of non-communicable disease risk factors to forecasting epidemics with honest measures of uncertainty. Currently a Research Assistant at Sorbonne University Abu Dhabi.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#research">View research</a>
+      <a class="btn" href="Muhsina_VS_CV.pdf" download>Download CV</a>
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
+</header>
 
-  <!-- Education -->
-  <h3 class="about-subtitle">Education</h3>
-  
-  <div class="edu-card">
-    <div class="edu-header">
-      <span>Advanced Program in Data Science </span>
-      <span>Jan 2026 – Aug 2026</span>
+<section class="section fade" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-label mono-label">About</div>
+      <h2>Statistics for public health and research decisions</h2>
+      <p class="lede">My work sits where biostatistics, epidemiology and machine learning meet.</p>
+      <p>I trained in statistics and biostatistics, analysed WHO STEPwise survey data at India's National Institute of Epidemiology, and now research probabilistic forecasting — models that predict the full range of plausible outcomes, not just a single number. That matters when a health team needs to know how likely an outbreak is to cross a response threshold.</p>
+      <p>I'm looking for Research Assistant, Biostatistician, Research Analyst and Data Scientist roles in universities, research institutes and hospitals across the UAE.</p>
     </div>
-    <div class="edu-school">Illinois Institute of Technology (Online)</div>
-    <div class="edu-desc">Focusing on machine learning,Deep learning,Gen AI.</div>
-  </div>
-
-  <div class="edu-card">
-    <div class="edu-header">
-      <span>M.Sc. in Biostatistics</span>
-      <span>Jun 2023 – May 2025</span>
-    </div>
-    <div class="edu-school">International Institute for Population Sciences (IIPS), Mumbai, India</div>
-    <div class="edu-desc">Advanced statistical inference, multivariate modeling, survival analysis, and epidemiological study design.</div>
-  </div>
-
-  <div class="edu-card">
-    <div class="edu-header">
-      <span>B.Sc. in Statistics</span>
-      <span>Aug 2020 – May 2023</span>
-    </div>
-    <div class="edu-school">Calicut University, Kerala, India</div>
-    <div class="edu-desc"> Focused on Statistics,Mathematics and quantitative research.</div>
-  </div>
-</section>
-
-<!-- PROJECTS SECTION -->
-<section id="projects">
-  <h2 class="section-title">Projects</h2>
-  
-  <div class="projects-grid">
-
-    <!-- Project 1 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Brain Scan MRI" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">Early Alzheimer's Detection Using CNN</h3>
-          <p class="project-desc">Applied Convolutional Neural Networks (CNN) on medical MRI scans for early-stage Alzheimer's classification and automated visual feature detection.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/Alzheimer-s-prediction-using-CNN" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Healthcare Data Analytics" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">Diabetes 30-Day Readmission Predictor</h3>
-          <p class="project-desc">Predictive classification pipeline to evaluate 30-day hospital readmission risks among diabetes patients. Addressed class imbalance using SMOTE.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/diabetes-readmission" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80" alt="Statistical Modeling Chart" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">Chronic Disease Risk Predictor</h3>
-          <p class="project-desc">Statistical analytics workflow utilizing patient clinical indicators for regression modeling and risk profiling across chronic health conditions.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/chronic-disease-risk-predictor" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Digital Abstract Telemetry" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">LLM Analytics &amp; Sentiment Assistant</h3>
-          <p class="project-desc">Leveraged LLM agent workflows to query and summarize multi-channel user feedback, social media sentiment, and telemetry datasets.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/LLM-Powered-Conversational-Playlist-Channel-Analytics-Assistant" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Project 5 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Growth Analytics Dashboard" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">Subscriber Churn Analysis &amp; Win-Back Optimizer</h3>
-          <p class="project-desc">Identified early behavioral indicators of user churn (declining activity, engagement dropoffs) to optimize automated re-engagement campaigns.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/Predictive-Churn-Analysis-User-Win-Back-Campaign-Optimizer" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Project 6 -->
-    <div class="project-card">
-      <div class="img-wrapper">
-        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Experimentation Analytics" class="project-img">
-      </div>
-      <div class="project-body">
-        <div>
-          <h3 class="project-title">Conversion Funnel A/B Experimentation Engine</h3>
-          <p class="project-desc">Designed an A/B experimentation framework measuring conversion funnels, subscription uplift, and feature hypothesis testing.</p>
-        </div>
-        <a href="https://github.com/muhsinasafeeth/SAMEA-Freemium-to-Premium-Conversion-A-B-Experimentation-Engine" target="_blank" class="project-link">View Repository ↗</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT SECTION -->
-<section id="contact">
-  <h2 class="section-title">Contact</h2>
-  <div class="contact-box">
-    <h3 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.6rem;">Let's Connect</h3>
-    <p style="color: var(--text-muted); font-size: 1.15rem;">Open to Data Scientist opportunities.</p>
-    
-    <div class="contact-links">
-      <a href="mailto:muhsinasafeeth@gmail.com">muhsinasafeeth@gmail.com</a>
-      <a href="https://linkedin.com/in/muhsina-datascientist" target="_blank">LinkedIn</a>
-      <a href="https://github.com/muhsinasafeeth" target="_blank">GitHub</a>
-      <span style="color: var(--text-light); font-size: 1.15rem;">Abu Dhabi, UAE</span>
+    <div class="stat-list">
+      <div class="stat"><span class="num">Sorbonne University Abu Dhabi</span><span class="lab">Research Assistant since Sep 2026</span></div>
+      <div class="stat"><span class="num">CRC Press</span><span class="lab">Co-author, book chapter in preparation</span></div>
+      <div class="stat"><span class="num">ICMR-NIE</span><span class="lab">National NCD risk-factor surveillance analysis</span></div>
+      <div class="stat"><span class="num">UGC NET</span><span class="lab">Qualified in Statistics · University rank holder</span></div>
     </div>
   </div>
 </section>
 
+<section class="section proj fade" id="research">
+  <div class="wrap">
+    <div class="proj-tag accent mono-label">Featured research — Book chapter · Sorbonne University Abu Dhabi</div>
+    <h2>Engression: Modeling Principles, Recent Advances, and Time Series Applications</h2>
+    <div class="meta">Chakraborty, T., Majumdar, N., <b>VS, M.</b>, &amp; Younes, G. · In preparation for the CRC Press edited volume <i>Advanced Multivariate Statistical Techniques for Data Science and Artificial Intelligence</i></div>
+    <p class="lede">A practical introduction to engression — a neural approach to distributional regression that learns the whole conditional distribution of a target, so a single fitted model yields point forecasts, quantiles and prediction intervals.</p>
+
+    <div class="two">
+      <div class="case">
+        <span class="mono-label">Case study 1 · Epidemiology</span>
+        <h3>Dengue and malaria in Venezuela</h3>
+        <p>Weekly disease incidence forecast with univariate and multivariate engression variants, compared against models fitted with Gaussian likelihoods.</p>
+      </div>
+      <div class="case">
+        <span class="mono-label">Case study 2 · Air quality</span>
+        <h3>PM10 across Mumbai</h3>
+        <p>Daily concentrations at 17 monitoring stations, modelled with recurrent, graph-convolutional and spatially weighted engression networks.</p>
+      </div>
+    </div>
+
+    <div class="findings">
+      <span class="mono-label">Key findings</span>
+      <p>For dengue and malaria, engression variants achieved lower CRPS in 16 of 27 paired comparisons with Gaussian-likelihood models.</p>
+      <p>For Mumbai PM10, the graph-convolutional and spatially weighted variants beat the multivariate recurrent baseline on CRPS over the 90-day test window.</p>
+    </div>
+
+    <details class="more">
+      <summary>My contribution</summary>
+      <ul>
+        <li>Prepared and validated the epidemic and air-quality datasets used in the experiments.</li>
+        <li>Implemented, tuned and evaluated forecasting models against established benchmarks across multiple horizons and random seeds.</li>
+        <li>Built reproducible Python notebooks and prepared results tables, figures and written sections for the chapter.</li>
+      </ul>
+    </details>
+    <div class="links">
+      <a class="btn" href="https://github.com/NilashaMajumdar/engression-experiments" target="_blank" rel="noopener">Experiment code ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section proj fade">
+  <div class="wrap">
+    <div class="proj-tag mono-label">Public health research — ICMR-NIE internship</div>
+    <h2>Non-communicable disease risk-factor surveillance (WHO STEPwise)</h2>
+    <div class="meta">ICMR – National Institute of Epidemiology, Chennai · Mar – Jun 2024</div>
+    <p class="lede">Statistical analysis of large-scale population health survey data to measure NCD risk factors and support the evaluation of community-based interventions.</p>
+    <div class="findings">
+      <span class="mono-label">Methods</span>
+      <p>Descriptive statistics, Chi-square tests, independent-sample t-tests, ANOVA and survey-weighted estimation, with results delivered as technical reports, analytical tables and presentations for researchers and public-health stakeholders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section fade" id="projects">
+  <div class="wrap">
+    <div class="section-label mono-label">Selected projects</div>
+    <h2>Applied machine learning</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter on" data-f="all">All</button>
+      <button class="filter" data-f="health">Healthcare</button>
+      <button class="filter" data-f="ai">AI &amp; LLMs</button>
+      <button class="filter" data-f="analytics">Analytics</button>
+    </div>
+    <div class="plist">
+      <div class="prow" data-c="health"><span class="mono-label">Healthcare · CNN</span><div><h3>Early Alzheimer's detection from MRI</h3><p>Convolutional neural networks for early-stage Alzheimer's classification from brain MRI scans.</p></div><a href="https://github.com/muhsinasafeeth/Alzheimer-s-prediction-using-CNN" target="_blank" rel="noopener">Repository ↗</a></div>
+      <div class="prow" data-c="health"><span class="mono-label">Healthcare · Classification</span><div><h3>Diabetes 30-day readmission</h3><p>Predicting hospital readmission risk among diabetes patients, with class imbalance handled using SMOTE.</p></div><a href="https://github.com/muhsinasafeeth/diabetes-readmission" target="_blank" rel="noopener">Repository ↗</a></div>
+      <div class="prow" data-c="health"><span class="mono-label">Healthcare · Risk model</span><div><h3>Chronic disease risk predictor</h3><p>Risk modelling from patient clinical indicators to identify the factors linked to higher disease risk.</p></div><a href="https://github.com/muhsinasafeeth/chronic-disease-risk-predictor" target="_blank" rel="noopener">Repository ↗</a></div>
+      <div class="prow" data-c="ai"><span class="mono-label">AI · LLM agents</span><div><h3>LLM analytics &amp; sentiment assistant</h3><p>LLM agent workflows that query and summarise multi-channel feedback, sentiment and telemetry data.</p></div><a href="https://github.com/muhsinasafeeth/LLM-Powered-Conversational-Playlist-Channel-Analytics-Assistant" target="_blank" rel="noopener">Repository ↗</a></div>
+      <div class="prow" data-c="analytics"><span class="mono-label">Analytics · Churn</span><div><h3>Churn analysis &amp; win-back optimiser</h3><p>Early behavioural signals of churn used to target re-engagement campaigns.</p></div><a href="https://github.com/muhsinasafeeth/Predictive-Churn-Analysis-User-Win-Back-Campaign-Optimizer" target="_blank" rel="noopener">Repository ↗</a></div>
+      <div class="prow" data-c="analytics"><span class="mono-label">Analytics · Experiments</span><div><h3>A/B experimentation engine</h3><p>Hypothesis testing on conversion funnels and subscription uplift.</p></div><a href="https://github.com/muhsinasafeeth/SAMEA-Freemium-to-Premium-Conversion-A-B-Experimentation-Engine" target="_blank" rel="noopener">Repository ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade" id="skills">
+  <div class="wrap">
+    <div class="section-label mono-label">Methods &amp; tools</div>
+    <h2>What I work with</h2>
+    <div class="skill-grid">
+      <div class="skill-card"><h3>Statistical methods</h3><ul>
+        <li>Hypothesis testing (Chi-square, t-tests)</li><li>ANOVA &amp; regression</li><li>Survey-weighted analysis</li><li>Statistical inference</li></ul></div>
+      <div class="skill-card"><h3>Forecasting &amp; ML</h3><ul>
+        <li>Probabilistic forecasting</li><li>Time-series &amp; spatiotemporal models</li><li>Classification &amp; clustering</li><li>Deep learning (CNNs, neural networks)</li></ul></div>
+      <div class="skill-card"><h3>Tools &amp; practice</h3><ul>
+        <li>Python — pandas, NumPy, scikit-learn</li><li>Jupyter, Kaggle</li><li>Git &amp; GitHub</li><li>Research reports &amp; scientific writing</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade" id="experience">
+  <div class="wrap">
+    <div class="section-label mono-label">Experience</div>
+    <h2>Where I've worked</h2>
+    <div class="tl-item">
+      <div class="tl-date">Sep 2026 — Present</div>
+      <div>
+        <div class="tl-role">Research Assistant</div>
+        <div class="tl-org">Sorbonne University Abu Dhabi (SUAD), Abu Dhabi, UAE</div>
+        <ul>
+          <li>Research in probabilistic time-series forecasting and machine learning for public-health and environmental data.</li>
+          <li>Design, run and evaluate modelling experiments against established benchmark methods.</li>
+          <li>Build reproducible, documented Python workflows with version control on GitHub.</li>
+          <li>Co-author a book chapter for an edited academic volume.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Mar 2024 — Jun 2024</div>
+      <div>
+        <div class="tl-role">Biostatistics and Data Science Intern</div>
+        <div class="tl-org">ICMR – National Institute of Epidemiology (ICMR-NIE), Chennai, India</div>
+        <ul>
+          <li>Analysed WHO STEPwise survey data on non-communicable disease risk factors.</li>
+          <li>Supported evaluation of community-based health interventions through statistical summaries and visualisation.</li>
+          <li>Prepared technical reports, analytical tables, presentations and proposal documentation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade" id="education">
+  <div class="wrap edu-grid">
+    <div>
+      <div class="section-label mono-label">Education</div>
+      <h2>Academic background</h2>
+      <div class="edu-item"><h3>Advanced Program in Data Science</h3><div class="org">Illinois Institute of Technology (Online) · 2026</div><p>Machine learning, deep learning and generative AI.</p></div>
+      <div class="edu-item"><h3>M.Sc. Biostatistics and Demography</h3><div class="org">International Institute for Population Sciences, Mumbai · 2023–2025</div><p>Statistical inference, multivariate modelling and epidemiological research.</p></div>
+      <div class="edu-item"><h3>B.Sc. Statistics</h3><div class="org">University of Calicut, Kerala · 2020–2023</div><p>CGPA 8.45 / 10 · University rank holder.</p></div>
+    </div>
+    <div>
+      <div class="section-label mono-label">Certifications</div>
+      <ul class="certs">
+        <li>Advanced Programme in Data Science with GenAI<span>NCDS · 2026</span></li>
+        <li>Advanced Certification in Data Analytics<span>E &amp; ICT Academy, IIT Kanpur · 2024</span></li>
+        <li>Google Data Analytics Professional Certificate<span>Google · 2024</span></li>
+        <li>Career Essentials in Data Analysis<span>Microsoft &amp; LinkedIn · 2024</span></li>
+        <li>UGC NET — Statistics<span>Assistant Professor eligibility · 2023</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="section-label mono-label">Get in touch</div>
+    <h2>Let's work together</h2>
+    <p>Open to Research Assistant, Biostatistician, Research Analyst and Data Scientist roles in research, public health and healthcare across the UAE. Available immediately.</p>
+    <div class="contact-row">
+      <div class="contact-item"><span class="mono-label">Email</span><a href="mailto:muhsinasafeeth@gmail.com">muhsinasafeeth@gmail.com</a><button class="copy" id="copy">copy</button></div>
+      <div class="contact-item"><span class="mono-label">LinkedIn</span><a href="https://linkedin.com/in/muhsina-datascientist" target="_blank" rel="noopener">muhsina-datascientist</a></div>
+      <div class="contact-item"><span class="mono-label">GitHub</span><a href="https://github.com/muhsinasafeeth" target="_blank" rel="noopener">muhsinasafeeth</a></div>
+      <div class="contact-item"><span class="mono-label">Location</span>Abu Dhabi, UAE</div>
+    </div>
+    <div class="foot-note">© <span id="yr"></span> Muhsina V S</div>
+  </div>
+</footer>
+
+<script>
+{
+  const bar = document.getElementById('bar');
+  const links = [...document.querySelectorAll('.bar nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    bar.classList.toggle('scrolled', scrollY > 10);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && scrollY >= s.offsetTop - 120) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  }, { passive: true });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.prow').forEach(r => r.classList.toggle('hide', b.dataset.f !== 'all' && r.dataset.c !== b.dataset.f));
+  }));
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('muhsinasafeeth@gmail.com'); copy.textContent = 'copied'; }
+    catch (e) { copy.textContent = 'select & copy'; }
+    setTimeout(() => copy.textContent = 'copy', 1600);
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
 </body>
 </html>
